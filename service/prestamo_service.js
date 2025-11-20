@@ -20,3 +20,25 @@ module.exports.buscarAllPrestamo = async () => {
     const [registro] = await db.query("select * from dbbanco.tbl_prestamo;")
     return registro;
 }
+
+module.exports.actualizarPrestamo = async (obj) => {
+    const [result] = await db.query(
+        `UPDATE dbbanco.tbl_prestamo 
+         SET fk_cuenta_prestamo = ?, numero = ?, valor = ?, interes = ?, 
+             plazo = ?, saldo = ?, seguro = ?, cuota = ?
+         WHERE id_prestamo = ?`,
+        [
+            obj.fk_cuenta_prestamo,
+            obj.numero,
+            obj.valor,
+            obj.interes,
+            obj.plazo,
+            obj.saldo,
+            obj.seguro,
+            obj.cuota,
+            obj.id_prestamo
+        ]
+    );
+
+    return result.affectedRows;
+}
